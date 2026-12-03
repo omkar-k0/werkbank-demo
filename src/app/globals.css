@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/inter";
+
+/* Workshop palette: paper, walnut ink, sawdust. Gate colours are
+   semantic: moss = auto, amber = check, rust = review. */
+:root {
+  --paper: #f7f2e8;
+  --card: #fffdf8;
+  --ink: #2b221a;
+  --muted: #74675a;
+  --line: #e4d9c6;
+  --sawdust: #efe5d2;
+  --walnut: #7a4a2b;
+  --walnut-ink: #fffaf2;
+  --moss: #4d6b35;
+  --moss-bg: #e6eedb;
+  --amber: #9a6a0e;
+  --amber-bg: #f7ebcd;
+  --rust: #a8462a;
+  --rust-bg: #f6ddd3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1712;
+    --card: #241f18;
+    --ink: #f1e9dc;
+    --muted: #b3a593;
+    --line: #3a3127;
+    --sawdust: #2e271f;
+    --walnut: #d39a6a;
+    --walnut-ink: #1b1712;
+    --moss: #a9c98c;
+    --moss-bg: #2c3622;
+    --amber: #e8c069;
+    --amber-bg: #3a2f17;
+    --rust: #ee9c7f;
+    --rust-bg: #3d241b;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-sawdust: var(--sawdust);
+  --color-walnut: var(--walnut);
+  --color-walnut-ink: var(--walnut-ink);
+  --color-moss: var(--moss);
+  --color-moss-bg: var(--moss-bg);
+  --color-amber: var(--amber);
+  --color-amber-bg: var(--amber-bg);
+  --color-rust: var(--rust);
+  --color-rust-bg: var(--rust-bg);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  /* the quiet look wants light serif headings; this beats the font-semibold utility used on them */
+  font-weight: 500 !important;
+}
+
+dialog::backdrop { background: color-mix(in oklab, var(--ink) 38%, transparent); backdrop-filter: blur(2px); }
+
+/* small grey label above a value */
+.eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+/* status: an 8px dot next to a plain text label, never a coloured pill */
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; flex: none; }
+
+/* component classes sit in a lower layer so utility classes (hidden, px-6, ...) can override them */
+@layer components {
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  outline: none;
+}
+.input:focus { border-color: var(--walnut); box-shadow: 0 0 0 3px color-mix(in oklab, var(--walnut) 18%, transparent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  border-radius: 0.6rem; padding: 0.55rem 1rem; font-weight: 600; font-size: 0.9rem;
+  background: var(--walnut); color: var(--walnut-ink); transition: filter 120ms;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid color-mix(in oklab, var(--walnut) 45%, transparent); outline-offset: 2px; }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--sawdust); filter: none; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 0.875rem; }
+
+.btn-text { color: var(--walnut); font-weight: 500; font-size: 0.9rem; }
+.btn-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
