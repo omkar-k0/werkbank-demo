@@ -8,7 +8,7 @@ bench. Every correction the owner makes retrains that shop's model.
 
 Live demo: **https://omkarkhadilkar.dev/werkbank**. Click *Open the demo shop*; no sign-up needed. The demo shop is fictional.
 
-> This repository is a read-only snapshot of the demo version, published as one commit on 3 Dec 2026.
+> This repository is a read-only snapshot of the demo version, published on 3 Dec 2026. A later commit added the MIT licence and the CI workflow.
 > Work after that continues privately, so the live site may differ from this code over time.
 
 ![Board](docs/screenshots/board.png)
